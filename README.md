@@ -59,7 +59,7 @@ Seluruh 6 kriteria wajib yang ditentukan oleh dosen telah dipenuhi dan bahkan di
 
 ## 🗺️ Struktur 8 Halaman Aplikasi (Vue Router)
 
-Rute didefinisikan dalam file [`src/router/index.js`](file:///d:/Collage%20Life/Semester%205/DesWeb/Ruang%20Aksara/src/router/index.js):
+Rute didefinisikan dalam file [`src/router/index.js`](src/router/index.js):
 
 ```
 ┌────────────────────────────────────────────────────────────────────────┐
@@ -130,28 +130,28 @@ Rute didefinisikan dalam file [`src/router/index.js`](file:///d:/Collage%20Life/
 
 ## 🧩 Katalog 12 Komponen Vue Terpisah
 
-Semua komponen berada di folder [`src/components/`](file:///d:/Collage%20Life/Semester%205/DesWeb/Ruang%20Aksara/src/components):
+Semua komponen berada di folder [`src/components/`](src/components):
 
 | No | File Komponen | Deskripsi & Peran |
 |:---:|:---|:---|
-| 1 | [`AppNavbar.vue`](file:///d:/Collage%20Life/Semester%205/DesWeb/Ruang%20Aksara/src/components/AppNavbar.vue) | Header kaca buram (*glassmorphic*) dengan logo RuangAksara, menu rute utama, tombol pencarian `⌘ K`, CTA Gabung, dan avatar profil. |
-| 2 | [`AppBottomNav.vue`](file:///d:/Collage%20Life/Semester%205/DesWeb/Ruang%20Aksara/src/components/AppBottomNav.vue) | Bilah navigasi bawah tetap (*fixed bottom dock*) khusus layar ponsel (HP) dengan 5 ikon tab dan indikator pill aktif. |
-| 3 | [`AppFooter.vue`](file:///d:/Collage%20Life/Semester%205/DesWeb/Ruang%20Aksara/src/components/AppFooter.vue) | Footer bertema literatur dengan banner kutipan harian, tautan kategori, informasi semester, dan hak cipta. |
-| 4 | [`BaseButton.vue`](file:///d:/Collage%20Life/Semester%205/DesWeb/Ruang%20Aksara/src/components/BaseButton.vue) | Komponen tombol pill serbaguna dengan dukungan `router-link` atau `<button>`, 5 varian warna (*primary, secondary, outline, ghost, rose*), dan 3 ukuran. |
-| 5 | [`CategoryChip.vue`](file:///d:/Collage%20Life/Semester%205/DesWeb/Ruang%20Aksara/src/components/CategoryChip.vue) | Badge kategori tulisan dengan pewarnaan semantik otomatis (*Resensi: Mint, Wawancara: Blue, Warta: Sand, Karya: Rose*). |
-| 6 | [`BookCard.vue`](file:///d:/Collage%20Life/Semester%205/DesWeb/Ruang%20Aksara/src/components/BookCard.vue) | Kartu simulasi fisik buku lengkap dengan lipatan punggung buku (*spine*), teks vertikal penulis, rating bintang, dan efek hover spring 3D. |
-| 7 | [`BookshelfChart.vue`](file:///d:/Collage%20Life/Semester%205/DesWeb/Ruang%20Aksara/src/components/BookshelfChart.vue) | Visualisasi statistik rak buku grafis dengan tinggi buku bervariasi dan efek garis lipatan kain di atas papan kayu. |
-| 8 | [`CommandPalette.vue`](file:///d:/Collage%20Life/Semester%205/DesWeb/Ruang%20Aksara/src/components/CommandPalette.vue) | Modal dialog pencarian instan global yang dapat dipicu via klik atau keyboard shortcut `Cmd+K` / `Ctrl+K`. |
-| 9 | [`ReadingProgressRing.vue`](file:///d:/Collage%20Life/Semester%205/DesWeb/Ruang%20Aksara/src/components/ReadingProgressRing.vue) | Lingkaran progres membaca interaktif menggunakan SVG `stroke-dashoffset` dinamis dan angka persentase otomatis. |
-| 10 | [`ClubCard.vue`](file:///d:/Collage%20Life/Semester%205/DesWeb/Ruang%20Aksara/src/components/ClubCard.vue) | Kartu klub buku interaktif dengan jumlah anggota, info buku aktif, jadwal temu, avatar tumpuk, dan tombol *join* reaktif. |
-| 11 | [`DiscussionCard.vue`](file:///d:/Collage%20Life/Semester%205/DesWeb/Ruang%20Aksara/src/components/DiscussionCard.vue) | Kartu feed forum dengan badge kategori, pengarang thread, cuplikan isi, hitungan balasan komentar, dan jumlah suka. |
-| 12 | [`CommentBox.vue`](file:///d:/Collage%20Life/Semester%205/DesWeb/Ruang%20Aksara/src/components/CommentBox.vue) | Komponen formulir komentar dengan tombol kirim cerdas (*disabled* jika kosong) dan event emit `@submitComment`. |
+| 1 | [`AppNavbar.vue`](src/components/AppNavbar.vue) | Header kaca buram (*glassmorphic*) dengan logo RuangAksara, menu rute utama, tombol pencarian `⌘ K`, CTA Gabung, dan avatar profil. |
+| 2 | [`AppBottomNav.vue`](src/components/AppBottomNav.vue) | Bilah navigasi bawah tetap (*fixed bottom dock*) khusus layar ponsel (HP) dengan 5 ikon tab dan indikator pill aktif. |
+| 3 | [`AppFooter.vue`](src/components/AppFooter.vue) | Footer bertema literatur dengan banner kutipan harian, tautan kategori, informasi semester, dan hak cipta. |
+| 4 | [`BaseButton.vue`](src/components/BaseButton.vue) | Komponen tombol pill serbaguna dengan dukungan `router-link` atau `<button>`, 5 varian warna (*primary, secondary, outline, ghost, rose*), dan 3 ukuran. |
+| 5 | [`CategoryChip.vue`](src/components/CategoryChip.vue) | Badge kategori tulisan dengan pewarnaan semantik otomatis (*Resensi: Mint, Wawancara: Blue, Warta: Sand, Karya: Rose*). |
+| 6 | [`BookCard.vue`](src/components/BookCard.vue) | Kartu simulasi fisik buku lengkap dengan lipatan punggung buku (*spine*), teks vertikal penulis, rating bintang, dan efek hover spring 3D. |
+| 7 | [`BookshelfChart.vue`](src/components/BookshelfChart.vue) | Visualisasi statistik rak buku grafis dengan tinggi buku bervariasi dan efek garis lipatan kain di atas papan kayu. |
+| 8 | [`CommandPalette.vue`](src/components/CommandPalette.vue) | Modal dialog pencarian instan global (`<Teleport>`) yang dapat dipicu via klik atau `Cmd+K` / `Ctrl+K`, lengkap dengan hasil terkelompok dan navigasi keyboard. |
+| 9 | [`ReadingProgressRing.vue`](src/components/ReadingProgressRing.vue) | Lingkaran progres membaca interaktif menggunakan SVG `stroke-dashoffset` dinamis dan angka persentase otomatis. |
+| 10 | [`ClubCard.vue`](src/components/ClubCard.vue) | Kartu klub buku interaktif dengan jumlah anggota, info buku aktif, jadwal temu, avatar tumpuk, dan tombol *join* reaktif. |
+| 11 | [`DiscussionCard.vue`](src/components/DiscussionCard.vue) | Kartu feed forum dengan badge kategori, pengarang thread, cuplikan isi, hitungan balasan komentar, dan jumlah suka. |
+| 12 | [`CommentBox.vue`](src/components/CommentBox.vue) | Komponen formulir komentar dengan tombol kirim cerdas (*disabled* jika kosong) dan event emit `@submitComment`. |
 
 ---
 
 ## 🎨 Sistem Desain & Token Visual
 
-Desain dibangun berdasarkan spesifikasi detail pada [`DESIGN.md`](file:///d:/Collage%20Life/Semester%205/DesWeb/Ruang%20Aksara/DESIGN.md) dan [`IDEA.md`](file:///d:/Collage%20Life/Semester%205/DesWeb/Ruang%20Aksara/IDEA.md):
+Desain dibangun berdasarkan spesifikasi detail pada [`DESIGN.md`](DESIGN.md) dan [`IDEA.md`](IDEA.md):
 
 ### 1. Palet Warna (Rainy Day Library)
 | Token Nama | Nilai Hex / RGBA | Peran & Penggunaan |
@@ -245,9 +245,10 @@ Ruang Aksara/
 
 ### Langkah-langkah:
 
-1. **Buka Terminal di Direktori Proyek:**
+1. **Clone Repository & Masuk ke Direktori Proyek:**
    ```bash
-   cd "d:\Collage Life\Semester 5\DesWeb\Ruang Aksara"
+   git clone https://github.com/nirvanaguys/Ruang_Aksara.git
+   cd Ruang_Aksara
    ```
 
 2. **Instal Dependensi (jika belum):**
@@ -279,6 +280,8 @@ Ruang Aksara/
 | Shortcut | Aksi |
 |---|---|
 | `⌘ K` / `Ctrl + K` | Membuka / Menutup **Command Palette** global |
+| `↑` / `↓` | Berpindah pilihan hasil di dalam Command Palette |
+| `Enter` (`↵`) | Membuka halaman atau item yang sedang dipilih |
 | `Esc` | Menutup Command Palette atau Modal yang sedang terbuka |
 
 ---
