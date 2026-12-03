@@ -23,7 +23,7 @@ const spineColor = computed(() => props.book.spineColor || '#2A6B65')
 <template>
   <router-link
     :to="`/artikel/${props.book.id}`"
-    class="group relative flex flex-col bg-surface rounded-2xl overflow-hidden border border-border-subtle shadow-[0_4px_20px_rgba(26,51,49,0.04)] hover:shadow-[0_12px_32px_rgba(42,107,101,0.12)] transition-all duration-300 hover:-translate-y-1.5 cursor-pointer"
+    class="group relative flex flex-col min-w-0 bg-surface rounded-2xl overflow-hidden border border-border-subtle shadow-[0_4px_20px_rgba(26,51,49,0.04)] hover:shadow-[0_12px_32px_rgba(42,107,101,0.12)] transition-all duration-300 hover:-translate-y-1.5 cursor-pointer"
   >
     <!-- Visual Book Simulation Header / Cover -->
     <div class="relative h-48 w-full bg-surface-variant overflow-hidden flex items-center justify-center p-4">
@@ -34,37 +34,42 @@ const spineColor = computed(() => props.book.spineColor || '#2A6B65')
       ></div>
 
       <!-- Book physical simulation representation -->
-      <div class="relative flex h-36 w-28 rounded-r-md rounded-l-sm shadow-xl transition-transform duration-300 group-hover:scale-105 group-hover:-rotate-1">
-        <!-- Book Spine -->
+      <div class="relative flex h-36 w-28 shrink-0 rounded-r-md rounded-l-sm shadow-xl overflow-hidden transition-transform duration-300 group-hover:scale-105 group-hover:-rotate-1">
+        <!-- Book Spine (fixed width + native vertical text, zero overflow) -->
         <div
-          class="w-4.5 h-full rounded-l-sm relative flex flex-col items-center justify-between py-2 text-[9px] font-bold text-white tracking-widest uppercase book-spine-gradient"
+          class="w-4 shrink-0 h-full rounded-l-sm relative flex items-center justify-center py-2 overflow-hidden text-[8px] font-bold text-white/90 tracking-wider uppercase book-spine-gradient"
           :style="{ backgroundColor: spineColor }"
         >
-          <span class="rotate-90 origin-center whitespace-nowrap opacity-80 max-w-[90px] overflow-hidden text-ellipsis">{{ book.author }}</span>
+          <span class="spine-text max-h-[116px] overflow-hidden text-ellipsis whitespace-nowrap leading-none">
+            {{ book.author }}
+          </span>
         </div>
 
         <!-- Book Front Cover -->
-        <div class="flex-1 h-full bg-cover bg-center rounded-r-sm relative overflow-hidden flex flex-col justify-between p-2" :style="{ backgroundImage: `url(${book.coverUrl})` }">
-          <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-black/20"></div>
-          
+        <div
+          class="flex-1 min-w-0 h-full bg-cover bg-center relative overflow-hidden flex flex-col justify-between p-2"
+          :style="{ backgroundImage: `url(${book.coverUrl})` }"
+        >
+          <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-black/35 to-black/20"></div>
+
           <div class="relative z-10">
-            <span class="inline-block px-1.5 py-0.5 rounded text-[10px] font-semibold bg-white/20 backdrop-blur-sm text-white">
+            <span class="inline-block px-1.5 py-0.5 rounded text-[9px] font-semibold bg-white/20 backdrop-blur-sm text-white">
               {{ book.year }}
             </span>
           </div>
 
-          <div class="relative z-10">
-            <p class="font-headline-sm text-white text-[12px] font-bold leading-tight line-clamp-2">
+          <div class="relative z-10 min-w-0">
+            <p class="font-headline-sm text-white text-[11px] font-bold leading-tight line-clamp-2 break-words">
               {{ book.title }}
             </p>
-            <p class="font-body-sm text-white/80 text-[10px] mt-0.5">
+            <p class="font-body-sm text-white/80 text-[9px] mt-0.5 truncate">
               {{ book.author }}
             </p>
           </div>
         </div>
 
         <!-- Paper Edge Trim -->
-        <div class="w-1.5 h-full bg-[#FAF7EE] border-r border-[#E0DCD3] shadow-inner"></div>
+        <div class="w-1.5 shrink-0 h-full bg-[#FAF7EE] border-r border-[#E0DCD3] shadow-inner"></div>
       </div>
 
       <!-- Rating Badge -->
@@ -75,17 +80,17 @@ const spineColor = computed(() => props.book.spineColor || '#2A6B65')
     </div>
 
     <!-- Body Information -->
-    <div class="p-5 flex flex-col flex-1 justify-between gap-3">
-      <div>
-        <div class="flex items-center gap-2 mb-2">
+    <div class="p-4 sm:p-5 flex flex-col flex-1 justify-between gap-3 min-w-0">
+      <div class="min-w-0">
+        <div class="flex items-center justify-between flex-wrap gap-1.5 mb-2">
           <CategoryChip v-if="book.category" :category="book.category" />
-          <span v-if="book.pages" class="text-[12px] text-on-surface-variant font-medium">{{ book.pages }} hal.</span>
+          <span v-if="book.pages" class="text-[11px] text-on-surface-variant font-medium whitespace-nowrap">{{ book.pages }} hal.</span>
         </div>
 
-        <h3 class="font-headline-sm text-on-surface text-lg font-bold group-hover:text-primary transition-colors line-clamp-1">
+        <h3 class="font-headline-sm text-on-surface text-base sm:text-lg font-bold group-hover:text-primary transition-colors line-clamp-1">
           {{ book.title }}
         </h3>
-        <p class="text-on-surface-variant text-sm font-medium mt-0.5">
+        <p class="text-on-surface-variant text-xs sm:text-sm font-medium mt-0.5 truncate">
           {{ book.author }}
         </p>
 
@@ -95,12 +100,14 @@ const spineColor = computed(() => props.book.spineColor || '#2A6B65')
       </div>
 
       <!-- Footer Info -->
-      <div class="pt-3 border-t border-border-subtle flex items-center justify-between text-xs text-on-surface-variant">
-        <div class="flex items-center gap-1 group-hover:text-primary transition-colors font-semibold">
+      <div class="pt-3 border-t border-border-subtle flex items-center justify-between flex-wrap gap-2 text-xs text-on-surface-variant">
+        <div class="flex items-center gap-1 group-hover:text-primary transition-colors font-semibold whitespace-nowrap">
           <span>Baca Ulasan</span>
           <span class="material-symbols-outlined text-[14px]">arrow_forward</span>
         </div>
-        <div v-if="book.status" class="capitalize px-2 py-0.5 rounded-full text-[11px] font-medium"
+        <div
+          v-if="book.status"
+          class="capitalize px-2 py-0.5 rounded-full text-[11px] font-medium whitespace-nowrap"
           :class="book.status === 'selesai' ? 'bg-primary-light text-primary' : (book.status === 'membaca' ? 'bg-secondary-light text-secondary' : 'bg-surface-variant text-on-surface-variant')"
         >
           {{ book.status === 'selesai' ? 'Selesai' : (book.status === 'membaca' ? 'Sedang Baca' : 'Ingin Baca') }}

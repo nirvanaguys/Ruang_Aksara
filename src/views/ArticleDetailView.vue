@@ -1,5 +1,5 @@
 <script setup>
-import { ref, computed } from 'vue'
+import { ref, computed, watch } from 'vue'
 import { useRoute } from 'vue-router'
 import CategoryChip from '@/components/CategoryChip.vue'
 import BaseButton from '@/components/BaseButton.vue'
@@ -27,6 +27,12 @@ const recommendedArticles = computed(() => {
 const isLiked = ref(false)
 const isSaved = ref(false)
 const likeCount = ref(article.value.likes || 142)
+
+watch(() => route.params.id, () => {
+  isLiked.value = false
+  isSaved.value = false
+  likeCount.value = article.value.likes || 142
+})
 
 const toggleLike = () => {
   isLiked.value = !isLiked.value
@@ -86,7 +92,7 @@ const handleNewComment = (text) => {
 
     <!-- Article Header -->
     <div class="max-w-[820px] mb-8 space-y-4">
-      <div class="flex items-center gap-3">
+      <div class="flex items-center flex-wrap gap-2 sm:gap-3">
         <CategoryChip :category="article.category" />
         <span class="text-xs text-on-surface-variant">{{ article.readTime }}</span>
         <span class="text-xs text-on-surface-variant">•</span>
@@ -102,8 +108,8 @@ const handleNewComment = (text) => {
       </p>
 
       <!-- Author Card Header -->
-      <div class="flex items-center justify-between pt-2">
-        <div class="flex items-center gap-3">
+      <div class="flex items-center justify-between flex-wrap gap-3 pt-2">
+        <div class="flex items-center flex-wrap gap-2 sm:gap-3">
           <img :src="article.author.avatar" :alt="article.author.name" class="w-10 h-10 rounded-full object-cover ring-2 ring-primary-light" />
           <div>
             <h4 class="text-sm font-bold text-on-surface">{{ article.author.name }}</h4>
@@ -175,7 +181,7 @@ const handleNewComment = (text) => {
             <div
               v-for="c in comments"
               :key="c.id"
-              class="bg-surface rounded-2xl border border-border-subtle p-4 sm:p-5 shadow-xs"
+              class="bg-surface rounded-2xl border border-border-subtle p-4 sm:p-5 shadow-sm"
             >
               <div class="flex items-center justify-between gap-2 mb-2">
                 <div class="flex items-center gap-2.5">
@@ -198,7 +204,7 @@ const handleNewComment = (text) => {
       <div class="lg:col-span-4 space-y-6">
         <!-- Author Profile Box -->
         <div class="bg-surface rounded-2xl border border-border-subtle p-6 shadow-sm space-y-4">
-          <div class="flex items-center gap-3">
+          <div class="flex items-center flex-wrap gap-2 sm:gap-3">
             <img :src="article.author.avatar" :alt="article.author.name" class="w-14 h-14 rounded-full object-cover ring-2 ring-primary" />
             <div>
               <span class="text-[11px] font-bold uppercase tracking-wider text-primary">Penulis Resensi</span>

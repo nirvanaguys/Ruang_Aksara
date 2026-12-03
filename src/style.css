@@ -10,6 +10,7 @@
     background-color: #F5F9F8;
     color: #1A3331;
     font-family: 'Nunito Sans', sans-serif;
+    overflow-x: clip;
   }
 
   /* Custom subtle scrollbar */
@@ -26,6 +27,16 @@
   }
   ::-webkit-scrollbar-thumb:hover {
     background: rgba(42, 107, 101, 0.4);
+  }
+}
+
+@layer utilities {
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
   }
 }
 
@@ -47,6 +58,28 @@
 /* Custom spine styling */
 .book-spine-gradient {
   background: linear-gradient(90deg, rgba(0,0,0,0.18) 0%, rgba(255,255,255,0.12) 20%, rgba(0,0,0,0.06) 80%, rgba(0,0,0,0.25) 100%);
+}
+
+/* Native vertical writing mode for book spine so text never overflows */
+.spine-text {
+  writing-mode: vertical-rl;
+  text-orientation: mixed;
+}
+
+/* Smooth modal / card entrance animation */
+@keyframes modalFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-6px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.animate-modal-in {
+  animation: modalFadeIn 0.16s cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
 
 /* Drop cap for editorial reading */

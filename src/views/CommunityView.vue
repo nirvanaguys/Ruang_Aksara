@@ -4,22 +4,23 @@ import ClubCard from '@/components/ClubCard.vue'
 import BaseButton from '@/components/BaseButton.vue'
 import clubsData from '@/data/clubs.json'
 
+const clubs = ref([...clubsData])
 const selectedCategory = ref('Semua')
 const categories = ['Semua', 'Sastra Klasik', 'Puisi & Zine', 'Non-Fiksi']
 
 const filteredClubs = computed(() => {
-  if (selectedCategory.value === 'Semua') return clubsData
-  return clubsData.filter(c => c.category === selectedCategory.value)
+  if (selectedCategory.value === 'Semua') return clubs.value
+  return clubs.value.filter(c => c.category === selectedCategory.value)
 })
 
 const isCreatingClub = ref(false)
 const newClubName = ref('')
 const newClubDesc = ref('')
-const newClubTopic = ref('')
+const newClubTopic = ref('Sastra Klasik')
 
 const handleCreateClub = () => {
   if (!newClubName.value.trim()) return
-  clubsData.unshift({
+  clubs.value.unshift({
     id: 'club-' + Date.now(),
     name: newClubName.value,
     category: newClubTopic.value || 'Sastra Klasik',
@@ -37,7 +38,7 @@ const handleCreateClub = () => {
   })
   newClubName.value = ''
   newClubDesc.value = ''
-  newClubTopic.value = ''
+  newClubTopic.value = 'Sastra Klasik'
   isCreatingClub.value = false
 }
 </script>
@@ -66,7 +67,7 @@ const handleCreateClub = () => {
     </div>
 
     <!-- Create Club Form Modal/Dropdown -->
-    <div v-if="isCreatingClub" class="bg-surface rounded-2xl border border-primary/30 p-6 mb-10 shadow-lg animate-in fade-in">
+    <div v-if="isCreatingClub" class="bg-surface rounded-2xl border border-primary/30 p-6 mb-10 shadow-lg animate-modal-in">
       <div class="flex items-center justify-between mb-4">
         <h3 class="font-headline-sm text-lg font-bold text-on-surface">Mulai Lingkar Baca Baru</h3>
         <button @click="isCreatingClub = false" class="text-on-surface-variant hover:text-on-surface">
@@ -121,7 +122,7 @@ const handleCreateClub = () => {
         v-for="cat in categories"
         :key="cat"
         @click="selectedCategory = cat"
-        class="px-4 py-2 rounded-full text-xs sm:text-sm font-semibold transition-all duration-150 cursor-pointer"
+        class="px-4 py-2 rounded-full text-xs sm:text-sm font-semibold transition-all duration-150 whitespace-nowrap shrink-0 cursor-pointer"
         :class="selectedCategory === cat
           ? 'bg-primary text-on-primary shadow-sm'
           : 'bg-surface hover:bg-surface-variant text-on-surface-variant border border-border-subtle'"

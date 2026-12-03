@@ -23,7 +23,7 @@ const toggleJoin = () => {
   <div class="flex flex-col justify-between bg-surface rounded-2xl border border-border-subtle p-5 shadow-[0_4px_20px_rgba(26,51,49,0.04)] hover:shadow-[0_12px_28px_rgba(42,107,101,0.08)] transition-all duration-200 hover:-translate-y-1">
     <!-- Header: Category & Member Count -->
     <div>
-      <div class="flex items-center justify-between gap-2 mb-3">
+      <div class="flex items-center justify-between flex-wrap gap-2 mb-3">
         <CategoryChip :category="club.category" />
         <span class="text-xs text-on-surface-variant flex items-center gap-1 font-medium">
           <span class="material-symbols-outlined text-[14px]">group</span>
@@ -66,8 +66,8 @@ const toggleJoin = () => {
           alt="Anggota"
           class="inline-block h-7 w-7 rounded-full ring-2 ring-surface object-cover"
         />
-        <div v-if="memberCount > 3" class="h-7 w-7 rounded-full bg-surface-variant ring-2 ring-surface flex items-center justify-center text-[10px] font-bold text-on-surface-variant">
-          +{{ memberCount - 3 }}
+        <div v-if="memberCount > club.avatarUrls.length" class="h-7 w-7 rounded-full bg-surface-variant ring-2 ring-surface flex items-center justify-center text-[10px] font-bold text-on-surface-variant">
+          +{{ memberCount - club.avatarUrls.length }}
         </div>
       </div>
 

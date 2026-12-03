@@ -46,21 +46,21 @@ const handleSubmit = () => {
         <button
           @click="activeTab = 'masuk'"
           class="py-2 rounded-lg transition-all cursor-pointer"
-          :class="activeTab === 'masuk' ? 'bg-surface text-primary shadow-xs' : 'text-on-surface-variant hover:text-on-surface'"
+          :class="activeTab === 'masuk' ? 'bg-surface text-primary shadow-sm' : 'text-on-surface-variant hover:text-on-surface'"
         >
           Masuk Akun
         </button>
         <button
           @click="activeTab = 'daftar'"
           class="py-2 rounded-lg transition-all cursor-pointer"
-          :class="activeTab === 'daftar' ? 'bg-surface text-primary shadow-xs' : 'text-on-surface-variant hover:text-on-surface'"
+          :class="activeTab === 'daftar' ? 'bg-surface text-primary shadow-sm' : 'text-on-surface-variant hover:text-on-surface'"
         >
           Daftar Baru
         </button>
       </div>
 
       <!-- Notification if success -->
-      <div v-if="isSuccess" class="p-3 mb-4 rounded-xl bg-primary-light text-primary text-xs font-semibold text-center animate-in fade-in">
+      <div v-if="isSuccess" class="p-3 mb-4 rounded-xl bg-primary-light text-primary text-xs font-semibold text-center animate-modal-in">
         ✓ Berhasil {{ activeTab === 'masuk' ? 'masuk' : 'mendaftar' }}! Mengarahkan ke profil...
       </div>
 

@@ -72,7 +72,7 @@ const saveBio = () => {
           </p>
 
           <!-- Location & Tags -->
-          <div class="flex items-center justify-center sm:justify-start gap-4 text-xs text-on-surface-variant pt-1">
+          <div class="flex items-center justify-center sm:justify-start flex-wrap gap-4 text-xs text-on-surface-variant pt-1">
             <span class="flex items-center gap-1">
               <span class="material-symbols-outlined text-[15px]">location_on</span>
               {{ user.location }}
@@ -130,21 +130,21 @@ const saveBio = () => {
         <div class="flex items-center gap-3 overflow-x-auto pb-1 no-scrollbar">
           <button
             @click="activeTab = 'membaca'"
-            class="px-4 py-2 rounded-full text-xs sm:text-sm font-semibold transition-all duration-150 cursor-pointer"
+            class="px-4 py-2 rounded-full text-xs sm:text-sm font-semibold transition-all duration-150 whitespace-nowrap shrink-0 cursor-pointer"
             :class="activeTab === 'membaca' ? 'bg-primary text-on-primary shadow-sm' : 'bg-surface hover:bg-surface-variant text-on-surface-variant border border-border-subtle'"
           >
             Sedang Dibaca ({{ currentReadingBooks.length }})
           </button>
           <button
             @click="activeTab = 'selesai'"
-            class="px-4 py-2 rounded-full text-xs sm:text-sm font-semibold transition-all duration-150 cursor-pointer"
+            class="px-4 py-2 rounded-full text-xs sm:text-sm font-semibold transition-all duration-150 whitespace-nowrap shrink-0 cursor-pointer"
             :class="activeTab === 'selesai' ? 'bg-primary text-on-primary shadow-sm' : 'bg-surface hover:bg-surface-variant text-on-surface-variant border border-border-subtle'"
           >
             Selesai Dibaca ({{ finishedBooks.length }})
           </button>
           <button
             @click="activeTab = 'ingin'"
-            class="px-4 py-2 rounded-full text-xs sm:text-sm font-semibold transition-all duration-150 cursor-pointer"
+            class="px-4 py-2 rounded-full text-xs sm:text-sm font-semibold transition-all duration-150 whitespace-nowrap shrink-0 cursor-pointer"
             :class="activeTab === 'ingin' ? 'bg-primary text-on-primary shadow-sm' : 'bg-surface hover:bg-surface-variant text-on-surface-variant border border-border-subtle'"
           >
             Ingin Dibaca ({{ wantToReadBooks.length }})

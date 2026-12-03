@@ -135,7 +135,7 @@ const activeClubs = ref(clubsData.slice(0, 3))
             v-for="article in featuredArticles"
             :key="article.id"
             :to="`/artikel/${article.slug}`"
-            class="flex flex-col justify-between bg-surface rounded-2xl border border-border-subtle p-6 shadow-[0_4px_20px_rgba(26,51,49,0.03)] hover:shadow-[0_12px_32px_rgba(42,107,101,0.08)] transition-all duration-200 hover:-translate-y-1 group cursor-pointer"
+            class="flex flex-col justify-between min-w-0 bg-surface rounded-2xl border border-border-subtle p-6 shadow-[0_4px_20px_rgba(26,51,49,0.03)] hover:shadow-[0_12px_32px_rgba(42,107,101,0.08)] transition-all duration-200 hover:-translate-y-1 group cursor-pointer"
           >
             <div>
               <div class="flex items-center justify-between gap-2 mb-3">
@@ -143,7 +143,7 @@ const activeClubs = ref(clubsData.slice(0, 3))
                 <span class="text-xs text-on-surface-variant">{{ article.readTime }}</span>
               </div>
 
-              <h3 class="font-headline-sm text-lg font-bold text-on-surface group-hover:text-primary transition-colors mb-2 leading-snug">
+              <h3 class="font-headline-sm text-lg font-bold text-on-surface group-hover:text-primary transition-colors mb-2 leading-snug line-clamp-2">
                 {{ article.title }}
               </h3>
 

@@ -71,7 +71,7 @@ const handleCreateThread = () => {
     </div>
 
     <!-- Create Discussion Modal/Card -->
-    <div v-if="isModalOpen" class="bg-surface rounded-2xl border border-primary/30 p-6 mb-8 shadow-xl animate-in fade-in">
+    <div v-if="isModalOpen" class="bg-surface rounded-2xl border border-primary/30 p-6 mb-8 shadow-xl animate-modal-in">
       <div class="flex items-center justify-between mb-4">
         <h3 class="font-headline-sm text-lg font-bold text-on-surface">Mulai Topik Diskusi Baru</h3>
         <button @click="isModalOpen = false" class="text-on-surface-variant hover:text-on-surface">
@@ -127,7 +127,7 @@ const handleCreateThread = () => {
         v-for="cat in categories"
         :key="cat"
         @click="selectedCategory = cat"
-        class="px-4 py-2 rounded-full text-xs sm:text-sm font-semibold transition-all duration-150 cursor-pointer border"
+        class="px-4 py-2 rounded-full text-xs sm:text-sm font-semibold transition-all duration-150 whitespace-nowrap shrink-0 cursor-pointer border"
         :class="selectedCategory === cat
           ? 'bg-primary text-on-primary border-primary shadow-sm'
           : 'bg-surface hover:bg-surface-variant text-on-surface-variant border-border-subtle'"

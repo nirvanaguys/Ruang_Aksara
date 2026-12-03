@@ -15,18 +15,18 @@ const props = defineProps({
     class="block bg-surface rounded-2xl border border-border-subtle p-5 sm:p-6 shadow-[0_2px_12px_rgba(26,51,49,0.03)] hover:shadow-[0_8px_24px_rgba(42,107,101,0.08)] transition-all duration-200 hover:-translate-y-0.5 group cursor-pointer"
   >
     <!-- Thread meta header -->
-    <div class="flex items-center justify-between gap-2 mb-3">
-      <div class="flex items-center gap-2.5">
+    <div class="flex items-center justify-between flex-wrap gap-2 mb-3">
+      <div class="flex items-center gap-2.5 min-w-0">
         <img
           :src="thread.author.avatar"
           :alt="thread.author.name"
-          class="w-7 h-7 rounded-full object-cover ring-1 ring-border-subtle"
+          class="w-7 h-7 rounded-full object-cover ring-1 ring-border-subtle shrink-0"
         />
-        <div class="flex items-center gap-1.5 text-xs">
-          <span class="font-bold text-on-surface">{{ thread.author.name }}</span>
-          <span class="text-on-surface-variant">{{ thread.author.handle }}</span>
+        <div class="flex items-center flex-wrap gap-x-1.5 gap-y-0.5 text-xs min-w-0">
+          <span class="font-bold text-on-surface truncate">{{ thread.author.name }}</span>
+          <span class="hidden sm:inline text-on-surface-variant">{{ thread.author.handle }}</span>
           <span class="text-on-surface-variant/40">•</span>
-          <span class="text-on-surface-variant">{{ thread.createdAt }}</span>
+          <span class="text-on-surface-variant whitespace-nowrap">{{ thread.createdAt }}</span>
         </div>
       </div>
       <CategoryChip :category="thread.category" />

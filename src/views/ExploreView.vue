@@ -61,7 +61,7 @@ const selectCategory = (cat) => {
           v-model="searchQuery"
           type="text"
           placeholder="Cari judul tulisan, nama penulis, atau topik bacaan..."
-          class="w-full pl-11 pr-4 py-2.5 rounded-xl bg-background border border-border-subtle text-sm text-on-surface placeholder:text-on-surface-variant/60 focus:bg-surface focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary transition-all font-sans"
+          class="w-full pl-11 pr-10 py-2.5 rounded-xl bg-background border border-border-subtle text-sm text-on-surface placeholder:text-on-surface-variant/60 focus:bg-surface focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary transition-all font-sans"
         />
         <button
           v-if="searchQuery"
@@ -78,7 +78,7 @@ const selectCategory = (cat) => {
           v-for="cat in categories"
           :key="cat"
           @click="selectCategory(cat)"
-          class="px-4 py-1.5 rounded-full text-xs font-semibold transition-all duration-150 whitespace-nowrap cursor-pointer border"
+          class="px-4 py-1.5 rounded-full text-xs font-semibold transition-all duration-150 whitespace-nowrap shrink-0 cursor-pointer border"
           :class="selectedCategory === cat
             ? 'bg-primary text-on-primary border-primary shadow-sm'
             : 'bg-background hover:bg-surface-variant text-on-surface-variant border-border-subtle'"
@@ -131,7 +131,7 @@ const selectCategory = (cat) => {
             <span class="text-[11px] text-on-surface-variant font-medium block mb-1">
               {{ article.publishDate }}
             </span>
-            <h3 class="font-headline-sm text-base sm:text-lg font-bold text-on-surface group-hover:text-primary transition-colors mb-2 leading-snug">
+            <h3 class="font-headline-sm text-base sm:text-lg font-bold text-on-surface group-hover:text-primary transition-colors mb-2 leading-snug line-clamp-2">
               {{ article.title }}
             </h3>
             <p class="text-xs text-on-surface-variant line-clamp-2 leading-relaxed">

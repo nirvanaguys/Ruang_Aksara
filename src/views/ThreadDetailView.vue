@@ -1,5 +1,5 @@
 <script setup>
-import { ref, computed } from 'vue'
+import { ref, computed, watch } from 'vue'
 import { useRoute } from 'vue-router'
 import CategoryChip from '@/components/CategoryChip.vue'
 import BaseButton from '@/components/BaseButton.vue'
@@ -24,6 +24,12 @@ const comments = ref([...(thread.value.comments || [])])
 
 const isLiked = ref(false)
 const likesCount = ref(thread.value.likesCount || 56)
+
+watch(() => route.params.id, () => {
+  comments.value = [...(thread.value.comments || [])]
+  isLiked.value = false
+  likesCount.value = thread.value.likesCount || 56
+})
 
 const toggleLike = () => {
   isLiked.value = !isLiked.value
@@ -61,7 +67,7 @@ const handleAddReply = (text) => {
         <!-- OP (Original Post) Card -->
         <div class="bg-surface rounded-2xl border border-border-subtle p-6 sm:p-8 shadow-sm space-y-4">
           <!-- Meta Header -->
-          <div class="flex items-center justify-between gap-2">
+          <div class="flex items-center justify-between flex-wrap gap-2">
             <div class="flex items-center gap-3">
               <img :src="thread.author.avatar" :alt="thread.author.name" class="w-10 h-10 rounded-full object-cover ring-2 ring-primary-light" />
               <div>
@@ -131,7 +137,7 @@ const handleAddReply = (text) => {
             <div
               v-for="reply in comments"
               :key="reply.id"
-              class="bg-surface rounded-2xl border border-border-subtle p-5 shadow-xs space-y-2"
+              class="bg-surface rounded-2xl border border-border-subtle p-5 shadow-sm space-y-2"
             >
               <div class="flex items-center justify-between gap-2">
                 <div class="flex items-center gap-2.5">
@@ -168,7 +174,7 @@ const handleAddReply = (text) => {
 
         <!-- Forum Etiquette Reminder -->
         <div class="bg-surface rounded-2xl border border-border-subtle p-5 shadow-sm space-y-3">
-          <h4 class="font-headline-sm text-sm font-bold text-on-surface flex items-center gap-1.5 text-primary">
+          <h4 class="font-headline-sm text-sm font-bold flex items-center gap-1.5 text-primary">
             <span class="material-symbols-outlined text-[16px]">favorite</span>
             <span>Etika Berdiskusi</span>
           </h4>
