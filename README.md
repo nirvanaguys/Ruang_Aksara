@@ -7,13 +7,18 @@
 ![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-3.4+-06B6D4?style=for-the-badge&logo=tailwindcss&logoColor=white)
 ![Vue Router](https://img.shields.io/badge/Vue_Router-4.5+-4FC08D?style=for-the-badge&logo=vuedotjs&logoColor=white)
 ![Responsive](https://img.shields.io/badge/Responsive-Mobile_%7C_Tablet_%7C_Desktop-2A6B65?style=for-the-badge)
+[![Live Demo](https://img.shields.io/badge/Live_Demo-GitHub_Pages-1F524D?style=for-the-badge&logo=githubpages&logoColor=white)](https://nirvanaguys.github.io/Ruang_Aksara/)
 
 <p align="center">
   <strong>Ruang virtual yang hangat, teduh, dan estetis untuk pencinta buku.</strong><br>
   Menghadirkan suasana membaca di sudut perpustakaan beraroma buku tua saat gerimis turun di luar jendela, dipadukan dengan presisi antarmuka modern bergaris halus <em>(Linear-precision glassmorphism)</em>.
 </p>
 
-[Fitur Utama](#-fitur-utama) • [Ketentuan Dosen](#-pemenuhan-ketentuan-wajib-dosen) • [Daftar Halaman](#-struktur-8-halaman-aplikasi-vue-router) • [Katalog Komponen](#-katalog-12-komponen-vue-terpisah) • [Desain & Warna](#-sistem-desain--token-visual) • [Panduan Menjalankan](#-panduan-instalasi--menjalankan-proyek)
+<p align="center">
+  🌐 <strong>Akses Online (Live Demo):</strong> <a href="https://nirvanaguys.github.io/Ruang_Aksara/">https://nirvanaguys.github.io/Ruang_Aksara/</a>
+</p>
+
+[Live Demo](https://nirvanaguys.github.io/Ruang_Aksara/) • [Fitur Utama](#-fitur-utama) • [Ketentuan Dosen](#-pemenuhan-ketentuan-wajib-dosen) • [Daftar Halaman](#-struktur-8-halaman-aplikasi-vue-router) • [Katalog Komponen](#-katalog-12-komponen-vue-terpisah) • [Desain & Warna](#-sistem-desain--token-visual) • [Panduan Menjalankan](#-panduan-instalasi--menjalankan-proyek)
 
 ---
 
@@ -180,6 +185,9 @@ Desain dibangun berdasarkan spesifikasi detail pada [`DESIGN.md`](DESIGN.md) dan
 
 ```
 Ruang Aksara/
+├── .github/
+│   └── workflows/
+│       └── deploy.yml           # Workflow GitHub Actions untuk auto-deploy ke GitHub Pages
 ├── .gitignore                   # Konfigurasi pengabaian file Git (node_modules, dist, dll.)
 ├── DESIGN.md                    # Dokumentasi spesifikasi sistem desain
 ├── IDEA.md                      # Dokumen konsep awal & filosofi brand
@@ -188,7 +196,7 @@ Ruang Aksara/
 ├── package.json                 # Konfigurasi dependensi dan script npm
 ├── postcss.config.js            # Konfigurasi PostCSS untuk Tailwind CSS
 ├── tailwind.config.js           # Konfigurasi Tailwind CSS (palet, fonts, radius, shadows)
-├── vite.config.js               # Konfigurasi bundler Vite dengan alias '@'
+├── vite.config.js               # Konfigurasi bundler Vite (base '/Ruang_Aksara/' & alias '@')
 │
 ├── stitch_reference/            # 16 file referensi desain asli dari Google Stitch
 │   ├── desktop/                 # 8 screen desktop (HTML + Screenshot + Info)
@@ -222,7 +230,7 @@ Ruang Aksara/
     │   └── user.json            # Data profil pengguna & statistik rak buku
     │
     ├── router/
-    │   └── index.js             # Definisi 8 rute Vue Router & scroll behavior
+    │   └── index.js             # Definisi 8 rute Vue Router (Hash History untuk GitHub Pages)
     │
     └── views/                   # 8 Halaman Utama
         ├── ArticleDetailView.vue
